@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讀享假員旅真自由行</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJz9TT/D/S8OEDxUq3mD5u5pD/jT2z+I7G0Rk4F/w5i8i+f2t3uL5pD/jT2z+I7G0Rk4F/w5i8i+f2t3uL5T5f/z7x9w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Fonts: VT323 (Main Text for readability) and Press Start 2P (Headings/Buttons for 8-bit style) -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* 8-bit Style Variables and Base Reset */
+        /* ==================================== */
+        :root {
+            /* Super Mario Palette Inspiration */
+            --bg-color: #00008b; /* Dark Blue */
+            --primary-text: #ffffff; /* White */
+            --accent-color: #facc15; /* Bright Yellow (Coin) */
+            --danger-color: #ef4444; /* Bright Red (Mushroom) */
+            --info-color: #22d3ee; /* Cyan (Sky) */
+            --shadow-color: #0d3763; /* Darker Blue for depth */
+            --success-color: #10b981; /* Green (Pipe) */
+        }
+        
+        body {
+            font-family: 'VT323', monospace; /* 可讀性更高的 8-bit 字體 */
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent; 
+            font-size: 16px; /* 確保 VT323 在手機上足夠大 */
+        }
+
+        /* Classic Pixel Font for titles and interactive elements */
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+            letter-spacing: -1px;
+        }
+
+        /* 8-bit Box Shadow and Border Effect */
+        .pixel-box {
+            border: 3px solid var(--primary-text);
+            border-radius: 0; 
+            box-shadow: 6px 6px 0 0 var(--shadow-color); /* Deep square shadow */
+            transition: all 0.1s ease-in-out;
+            background-color: #3b82f6; /* Default Blue Box */
+        }
+        
+        .pixel-box-dark {
+            background-color: #1f2937; /* Darker box for lists/forms */
+        }
+
+        .pixel-box:active {
+            box-shadow: 0px 0px 0 0 var(--shadow-color);
+            transform: translate(6px, 6px); /* Simulate button press */
+        }
+        
+        /* Highlight for important info (like Mario's block) */
+        .highlight {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            font-weight: 700;
+            padding: 2px 6px;
+            display: inline-block;
+            border: 1px solid var(--bg-color);
+            box-shadow: 2px 2px 0 0 #b45309; /* Brown shadow */
+            border-radius: 0;
+            line-height: 1.25;
+        }
+        
+        /* Input and Textarea Style */
+        input[type="text"], input[type="number"], textarea {
+            background-color: #0a0a57; /* Darker blue field */
+            color: var(--primary-text);
+            border: 2px solid var(--info-color);
+            padding: 8px;
+            border-radius: 0;
+            font-family: 'VT323', monospace; /* 確保輸入框也使用 VT323 */
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--success-color); 
+            color: var(--bg-color);
+            border: 2px solid var(--primary-text);
+            box-shadow: 4px 4px 0 0 #047857;
+        }
+        .btn-primary:active {
+            box-shadow: 0px 0px 0 0 #047857;
+            transform: translate(4px, 4px);
+        }
+
+        /* Footer Navigation */
+        #nav-bar {
+            border-top: 3px solid var(--accent-color);
+            background-color: var(--bg-color);
+            z-index: 50;
+        }
+
+        .active-nav-button {
+            color: var(--accent-color) !important;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        /* List Photo Thumbnail */
+        .photo-thumbnail {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            image-rendering: pixelated; 
+        }
+
+        /* Map Placeholder Style */
+        .map-iframe {
+            min-height: 250px;
+            border: 3px solid var(--accent-color);
+            box-shadow: 4px 4px 0 0 var(--shadow-color);
+        }
+        
+        /* Scrollbar styling (for desktop visualization) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--shadow-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--success-color);
+            border: 1px solid var(--primary-text);
+        }
+
+        /* SVG 圖示 Styles */
+        .pixel-icon {
+            fill: none;
+            stroke: var(--primary-text);
+            stroke-width: 0.5;
+            image-rendering: pixelated;
+        }
+        .lantern-red { fill: var(--danger-color); }
+        .lantern-gold { fill: var(--accent-color); }
+        .skytree-body { fill: var(--info-color); }
+        .skytree-top { fill: var(--primary-text); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 頂部標題區塊 - 使用大燈籠與晴空塔圖案 -->
+    <header class="p-4 border-b-4 border-accent-color pixel-font text-center text-2xl text-accent-color shadow-lg flex justify-center items-center">
+        <!-- 淺草寺大燈籠 SVG -->
+        <svg viewBox="0 0 24 24" class="pixel-icon mr-4 w-8 h-8">
+            <rect x="8" y="0" width="8" height="2" class="lantern-red" stroke-width="0" />
+            <rect x="7" y="2" width="10" height="1" class="lantern-red" stroke-width="0" />
+            <rect x="6" y="3" width="12" height="1" class="lantern-red" stroke-width="0" />
+            <rect x="5" y="4" width="14" height="1" class="lantern-red" stroke-width="0" />
+            <rect x="4" y="5" width="16" height="12" class="lantern-red" stroke-width="0" />
+            <rect x="6" y="8" width="12" height="6" class="lantern-gold" stroke-width="0" />
+            <rect x="4" y="17" width="16" height="1" class="lantern-red" stroke-width="0" />
+            <rect x="7" y="18" width="10" height="2" class="lantern-red" stroke-width="0" />
+            <rect x="11" y="20" width="2" height="4" fill="#666" stroke-width="0" />
+        </svg>
+        
+        讀享假員旅真自由行
+        
+        <!-- 東京晴空塔 SVG -->
+        <svg viewBox="0 0 24 24" class="pixel-icon ml-4 w-8 h-8">
+            <rect x="11" y="0" width="2" height="2" class="skytree-top" stroke-width="0" />
+            <rect x="11" y="2" width="2" height="10" class="skytree-body" stroke-width="0" />
+            <rect x="8" y="12" width="8" height="2" class="skytree-body" stroke-width="0" />
+            <rect x="6" y="14" width="12" height="1" class="skytree-body" stroke-width="0" />
+            <rect x="4" y="15" width="16" height="1" class="skytree-body" stroke-width="0" />
+            <rect x="2" y="16" width="20" height="2" class="skytree-body" stroke-width="0" />
+            <rect x="1" y="18" width="22" height="1" class="skytree-body" stroke-width="0" />
+            <rect x="0" y="19" width="24" height="1" class="skytree-body" stroke-width="0" />
+            <rect x="9" y="20" width="6" height="4" fill="#333" stroke-width="0" />
+        </svg>
+    </header>
+
+    <!-- 主要內容區塊 -->
+    <main id="content-area" class="flex-grow p-4 pb-24 overflow-y-auto">
+        
+        <!-- ============================================== -->
+        <!-- 1. PLAN (行程表) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-plan" class="page-content space-y-8">
+            <h2 class="text-3xl pixel-font text-info-color border-b-4 border-info-color pb-2">PLAN: 冒險地圖 🗺️</h2>
+
+            <!-- 航班與住宿資訊卡 -->
+            <div class="space-y-4 text-base">
+                <div class="p-4 pixel-box pixel-box-dark">
+                    <h3 class="pixel-font text-lg mb-2 text-accent-color"><i class="fas fa-plane-departure"></i> 航班資訊 ✈️</h3>
+                    <p>去程: <span class="highlight">JX802</span> 桃機一航 10:15起飛</p>
+                    <p>回程: <span class="highlight">JX805</span> 成田二航 20:15起飛</p>
+                </div>
+                <div class="p-4 pixel-box pixel-box-dark">
+                    <h3 class="pixel-font text-lg mb-2 text-lime-400"><i class="fas fa-hotel"></i> 住宿地點 🏨</h3>
+                    <p>銀座キャピタルホテル萌木</p>
+                    <p class="text-sm text-gray-400">〒104-0045 東京都中央區築地3-3-1</p>
+                    <!-- UPDATED LINK -->
+                    <a href="#" onclick="return openLink('https://maps.app.goo.gl/ZeMTjxiqowsyCdk56')" class="text-sm text-info-color underline hover:text-white">
+                        <i class="fas fa-map-marker-alt"></i> 開啟地圖
+                    </a>
+                </div>
+            </div>
+
+            <!-- 每日行程列表 -->
+            <div id="itinerary-list" class="space-y-8">
+                <!-- Day 1 -->
+                <div class="p-4 pixel-box">
+                    <h4 class="pixel-font text-xl mb-3 text-white">DAY 1: TOKYO IN! 🛍️</h4>
+                    <ul class="list-none space-y-3 text-base">
+                        <li><i class="fas fa-arrow-right text-success-color"></i> 台灣飛往東京 → 飯店 Check-in</li>
+                        <li><i class="fas fa-shopping-bag text-success-color"></i> 銀座逛街 (購物戰鬥日) 🛒 (<span class="highlight text-xs">商店街 20:00 關門</span>)
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li>- <i class="fas fa-map-pin text-accent-color"></i> Le Labo GINZA SIX 🌿
+                                    <!-- UPDATED LINK -->
+                                    <a href="#" onclick="return openLink('https://maps.app.goo.gl/vVmST8EbKU4d3KDd8')" class="text-info-color hover:underline ml-2"><i class="fas fa-link"></i></a>
+                                    <p class="text-xs text-gray-400 ml-5">地址: GINZA SIX, Chuo City, Ginza, 6 Chome−10−1</p>
+                                </li>
+                                <li>- <i class="fas fa-map-pin text-accent-color"></i> Workman Colors (EXITMELSA) 🌈
+                                    <!-- UPDATED LINK -->
+                                    <a href="#" onclick="return openLink('https://maps.app.goo.gl/nihp8PEQb3p7yxHw9')" class="text-info-color hover:underline ml-2"><i class="fas fa-link"></i></a>
+                                    <p class="text-xs text-gray-400 ml-5">地址: EXITMELSA, Ginza, 5 Chome−7−10</p>
+                                </li>
+                                <li>- <a href="#" onclick="return openLink('https://maps.app.goo.gl/QaytT1xmN1RuhYGq7')" class="text-info-color hover:underline"><i class="fas fa-map-marker-alt"></i> UNIQLO/GU 銀座店 👕</a></li>
+                                <li>- <a href="#" onclick="return openLink('https://maps.app.goo.gl/YyG9CArpmGhrNRHr6')" class="text-info-color hover:underline"><i class="fas fa-map-marker-alt"></i> 無印良品 銀座旗艦店 🏠</a></li>
+                            </ul>
+                        </li>
+                        <li class="pt-2 border-t border-gray-400">
+                            <i class="fas fa-utensils text-danger-color"></i> 備案晚餐: <span class="highlight text-xs !bg-danger-color !text-white">拉麵 鴨to蔥</span> 🍜
+                            <p class="text-sm text-gray-400 mt-1">地址: 東京都台東區上野6-4-15</p>
+                            <div class="flex space-x-2 mt-1">
+                                <a href="#" onclick="return openLink('https://maps.app.goo.gl/r5jYvd5yBoKzir1K9')" class="text-sm text-info-color hover:underline">
+                                    <i class="fas fa-map-marker-alt"></i> 開啟地圖
+                                </a>
+                                <a href="#" onclick="return openLink('https://www.bigfang.tw/blog/post/ramen-tokamonegy-ueno')" class="text-sm text-info-color hover:underline">
+                                    <i class="fas fa-search"></i> 查看食記
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="p-4 pixel-box">
+                    <h4 class="pixel-font text-xl mb-3 text-white">DAY 2: 藝術與古都 🎨⛩️</h4>
+                    <ul class="list-none space-y-3 text-base">
+                        <li class="font-bold"><span class="highlight text-xs">07:50 飯店一樓集合</span>: 豐州 team lab ✨</li>
+                        <li><i class="fas fa-mug-hot text-success-color"></i> 秋葉原站內喝牛奶 🥛 (小確幸)</li>
+                        <li><i class="fas fa-palette text-success-color"></i> 上野西洋美術館 (地獄之門) 😈</li>
+                        <li><i class="fas fa-ankh text-success-color"></i> 下谷神社 & 淺草寺參拜 🙏
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li class="text-accent-color">🍩 淺草寺附近小點心:</li>
+                                <li>- <a href="#" onclick="return openLink('https://maps.app.goo.gl/GbCYB3LdJfxYgsAC8')" class="text-info-color hover:underline">淺草吉備糰子 AZUMA 🍡</a> (<a href="#" onclick="return openLink('https://share.google/7OnvFbriXbmcYF45P')" class="text-xs text-gray-400 ml-1">食記</a>)</li>
+                                <li>- <a href="#" onclick="return openLink('https://share.google/eXhCM0Wa25KInC2t6')" class="text-info-color hover:underline">淺草炸肉餅 🥩</a></li>
+                            </ul>
+                        </li>
+                        <li><i class="fas fa-tower-broadcast text-success-color"></i> 晴空塔逛逛 🗼 (可逛墨田水族館 🐠)</li>
+                        <li class="pt-2 border-t border-gray-400">
+                            <i class="fas fa-utensils text-danger-color"></i> 備案晚餐: <span class="highlight text-xs !bg-danger-color !text-white">拉麵 鴨to蔥</span> 🍜
+                            <p class="text-sm text-gray-400 mt-1">地址: 東京都台東區上野6-4-15</p>
+                            <div class="flex space-x-2 mt-1">
+                                <a href="#" onclick="return openLink('https://maps.app.goo.gl/r5jYvd5yBoKzir1K9')" class="text-sm text-info-color hover:underline">
+                                    <i class="fas fa-map-marker-alt"></i> 開啟地圖
+                                </a>
+                                <a href="#" onclick="return openLink('https://www.bigfang.tw/blog/post/ramen-tokamonegy-ueno')" class="text-sm text-info-color hover:underline">
+                                    <i class="fas fa-search"></i> 查看食記
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Day 3 -->
+                <div class="p-4 pixel-box">
+                    <h4 class="pixel-font text-xl mb-3 text-white">DAY 3: 吉祥寺與燒肉 🥩🌲</h4>
+                    <ul class="list-none space-y-3 text-base">
+                        <li><i class="fas fa-train text-success-color"></i> 直接前往吉祥寺 🚃</li>
+                        <li><i class="fas fa-utensils text-accent-color"></i> 中餐: <span class="highlight text-xs">センタービーフ アトレ吉祥寺店</span> 🥩
+                            <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%BC%E3%83%95%E3%82%A2%E3%83%88%E3%83%AC%E5%90%89%E7%A5%A5%E5%AF%BA%E5%BA%97/@35.7033308,139.5818142,17z/data=!3m1!4b1!4m6!3m5!1s0x6018efc9c8e141ad:0x57fefe54b226b44a!8m2!3d35.7033308!4d139.5818142!16s%2Fg%2F11vbgjqtd_?entry=ttu&g_ep=EgoyMDI1MTAwOC4wIKXMDSoASAFQAw%3D%3D')" class="text-sm text-info-color hover:underline ml-2"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                        </li>
+                        <li><i class="fas fa-tree text-success-color"></i> 吉卜力公園-三鷹之森 & 井之頭公園 🌳</li>
+                        <li class="font-bold"><span class="highlight text-xs">17:00 離開吉祥寺</span></li>
+                        <li class="pt-2 border-t border-gray-400">
+                            <i class="fas fa-fire text-danger-color"></i> 晚餐: <span class="highlight text-xs">六歌仙西口本店</span> 🔥
+                            <p class="text-sm mt-1"><span class="highlight text-xs !bg-danger-color !text-white">17:50 1樓青山洋服門口集合</span></p>
+                            <a href="#" onclick="return openLink('https://maps.app.goo.gl/ZcRRyeSx2ZJUeTmaA')" class="text-sm text-info-color hover:underline">
+                                <i class="fas fa-map-marker-alt"></i> 集合地點地圖
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Day 4 (已更新為詳細迪士尼行程) -->
+                <div class="p-4 pixel-box">
+                    <h4 class="pixel-font text-xl mb-3 text-white">DAY 4: 夢幻王國 👑✨</h4>
+                    <ul class="list-none space-y-3 text-base">
+                        <li class="border-b border-gray-400 pb-2">
+                            <i class="fas fa-clock text-accent-color"></i> <span class="highlight text-xs">預計 7:00 排隊</span> / <span class="highlight text-xs !bg-success-color">8:30-8:45 開放入園</span> (四人一組分配)
+                        </li>
+                        <li class="border-b border-gray-400 pb-2">
+                            <i class="fas fa-ticket-alt text-danger-color"></i> **DPA/免費抽票分配** (策略)
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li>- 🥇 一人抽 DPA **冰雪奇緣 10:30** (需付費)</li>
+                                <li>- 🥈 一人抽 **40週年連假憤怒雙神** (系統選時/單人通道)</li>
+                                <li>- 🥉 一人抽 **夢想起飛 15:55** (免費體驗，沒抽到可買 DPA，設施秀不衝突)</li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-400 pb-2"><i class="fas fa-map-pin text-info-color"></i> **上午行程** (入口至新園區約 10-15 min)
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li>9:10-10:00 玩樂佩佩公主 / 改小飛俠 (預估排 40min)</li>
+                                <li>空檔：夢幻紀全體禮品商店 (買飾品/餅乾*3)</li>
+                                <li>10:30 玩 DPA 冰雪奇緣 ❄️</li>
+                                <li>*DPA 備案：買最近小飛俠或 17:00 玩具總動員*</li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-400 pb-2"><i class="fas fa-utensils text-accent-color"></i> **中場休息與探險**
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li>12:50 午餐: 阿拉伯海岸—跳蚤餐飲廣場 or 街邊小吃</li>
+                                <li>13:30 玩神秘島地心探險 🌋</li>
+                                <li>美人魚礁湖魚魚商店購物</li>
+                                <li>看聖誕迎賓 14:15 🎄</li>
+                            </ul>
+                        </li>
+                        <li><i class="fas fa-star text-info-color"></i> **壓軸與購物**
+                            <ul class="ml-4 mt-2 space-y-1 text-sm">
+                                <li>15:55 看 **夢想起飛** 秀 (若抽/買成功)</li>
+                                <li>17:00 DPA 玩 **玩具總動員** 🧸</li>
+                                <li>18:30 提早卡位看秀 (地中海港灣地圖 18)</li>
+                                <li>19:30 壓軸：**夢想起飛之秀** 🎆</li>
+                                <li>結束後：補玩憤怒雙神 / 冷門設施 / 購物 (史高治百貨)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="p-4 pixel-box">
+                    <h4 class="pixel-font text-xl mb-3 text-white">DAY 5: 結算與回國 💸🏠</h4>
+                    <ul class="list-none space-y-3 text-base">
+                        <li><i class="fas fa-egg text-accent-color"></i> 早餐: 場外築地市場 🍣</li>
+                        <li><i class="fas fa-gem text-success-color"></i> 皇居 (買錢包) 🎁 & 小網神社 (洗錢!) 💰</li>
+                        <li class="font-bold"><span class="highlight text-xs !bg-danger-color !text-white">15:00</span> 準備移動到機場 🏃</li>
+                        <li class="pt-2 text-center text-success-color border-t border-gray-400"><i class="fas fa-home"></i> 期待下次旅行！👋</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. GUIDE (深度導覽) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-guide" class="page-content space-y-6 hidden">
+            <h2 class="text-3xl pixel-font text-info-color border-b-4 border-info-color pb-2">GUIDE: 旅遊手冊 📖✨</h2>
+            <p class="text-gray-400 text-base">閱讀關鍵景點的背景資訊與冷知識，像翻閱雜誌一樣！🤓</p>
+
+            <!-- 導覽切換 Tab -->
+            <div class="flex space-x-2 overflow-x-auto pb-2">
+                <button onclick="showGuide('teamlab')" class="guide-tab pixel-font text-xs px-3 py-1 pixel-box active !bg-accent-color !text-black shadow-[3px_3px_0_0_#b45309]">TEAM LAB ✨</button>
+                <button onclick="showGuide('ghibli')" class="guide-tab pixel-font text-xs px-3 py-1 pixel-box pixel-box-dark">GHIBLI 🌳</button>
+                <button onclick="showGuide('sensoji')" class="guide-tab pixel-font text-xs px-3 py-1 pixel-box pixel-box-dark">淺草寺 🏮</button>
+                <button onclick="showGuide('imperial')" class="guide-tab pixel-font text-xs px-3 py-1 pixel-box pixel-box-dark">皇居/洗錢 💰</button>
+            </div>
+            
+            <!-- 導覽內容 -->
+            <div id="guide-content" class="space-y-6">
+                
+                <!-- teamLab 內容 -->
+                <article id="guide-teamlab" class="guide-article p-4 pixel-box pixel-box-dark space-y-3 text-base">
+                    <h3 class="pixel-font text-xl text-info-color">teamLab Planets TOKYO 🌟</h3>
+                    <p class="text-gray-300">這是一個由跨學科藝術團體打造的「身臨其境」式博物館。作品並非預錄動畫，而是程式實時渲染生成，每次互動都會改變作品的形態。這是一個讓身體完全沉浸在藝術中的體驗。💦</p>
+                    <p class="text-gray-300">**冷知識：** teamLab 的作品並不是事先錄製的動畫，而是由電腦程式實時渲染生成。這意味著藝術作品會受到參觀者互動的影響而永遠改變。你每一次的參觀都是獨一無二的體驗。</p>
+                    <p class="text-xs highlight !text-xs !bg-danger-color !text-white">Tips: 展場需要脫鞋並涉水！請穿著可捲起的褲子或短褲。我們 07:50 集合時間很早，請務必準時！⏰</p>
+                    <!-- OpenStreetMap for TeamLab Toyosu -->
+                    <div class="map-iframe overflow-hidden">
+                        <iframe width="100%" height="250" src="https://www.openstreetmap.org/export/embed.html?bbox=139.7915,35.656,139.7975,35.662&layer=mapnik&marker=35.6590,139.7945" style="border: none;"></iframe>
+                        <p class="text-center text-sm text-gray-400 pt-1">豐洲 teamLab 地點</p>
+                    </div>
+                </article>
+
+                <!-- 吉卜力內容 -->
+                <article id="guide-ghibli" class="guide-article p-4 pixel-box pixel-box-dark space-y-3 hidden text-base">
+                    <h3 class="pixel-font text-xl text-info-color">三鷹之森吉卜力美術館 🐈</h3>
+                    <p class="text-gray-300">這座美術館是宮崎駿所設計的「電影入口」，標語是：「一起迷路吧！」。這裡的設計旨在激發想像力，鼓勵訪客去探索和發現。館內嚴禁拍照，讓大家完全享受當下。📸❌</p>
+                    <!-- 新增交通資訊 -->
+                    <p class="pixel-font text-base text-accent-color">交通方式 🚆</p>
+                    <ul class="list-none space-y-2 ml-2 text-gray-300">
+                        <li>**方案 1 (推薦):** 搭乘 **JR中央線** 至「三鷹站」下車。
+                            <ul class="list-disc list-inside ml-2 text-sm">
+                                <li>步行約 15 分鐘即達。</li>
+                                <li>或搭乘付費接駁車 🚌 約 5 分鐘即達 (單程 210 日圓、來回 320 日圓)。</li>
+                            </ul>
+                        </li>
+                        <li>**方案 2:** 搭乘 **JR中央線** 或 **京王井之頭線** 至「吉祥寺站」下車。
+                            <ul class="list-disc list-inside ml-2 text-sm">
+                                <li>步行約 20 分鐘穿越井之頭恩賜公園 🌳 後即達。</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="text-gray-300">附近還有井之頭公園，環境優美，非常適合散步。我們還有重要任務：去センタービーフ吃牛排午餐！🥩😋</p>
+                    <p class="text-xs highlight !text-xs">重要提醒：請檢查是否有帶 <span class="text-red-800">指定日期的門票</span> 🎫。</p>
+                </article>
+
+                <!-- 淺草寺內容 -->
+                <article id="guide-sensoji" class="guide-article p-4 pixel-box pixel-box-dark space-y-3 hidden text-base">
+                    <h3 class="pixel-font text-xl text-info-color">淺草寺與雷門 🏯</h3>
+                    <p class="text-gray-300">淺草寺是東京都內最古老的寺廟，供奉著觀音菩薩。從雷門到本堂的仲見世通長達 250 公尺，是東京最古老的商店街之一。🛍️</p>
+                    <p class="text-gray-300">**冷知識：** 雷門上的巨大燈籠其實在每年祭典時會被收起來，露出下方的木雕。晴空塔就在附近，白天參拜完後，可以轉移陣地去逛街或看水族館。🐟</p>
+                    <p class="text-xs highlight !text-xs">備案是夜拍：夜間點燈後的雷門和五重塔非常值得一看！📸✨</p>
+                </article>
+                
+                <!-- 皇居/小網神社內容 -->
+                <article id="guide-imperial" class="guide-article p-4 pixel-box pixel-box-dark space-y-3 hidden text-base">
+                    <h3 class="pixel-font text-xl text-info-color">皇居與小網神社 👑</h3>
+                    <p class="text-gray-300">**皇居**：天皇的居所，周邊環境莊嚴。我們要去這裡的「生協商店」或指定販賣處尋找 <span class="text-accent-color font-bold">皇居限定錢包</span> 🧧，據說能帶來財運！</p>
+                    <p class="text-gray-300">**小網神社**：以「強運厄除」聞名。主要活動是「錢洗弁天」，在社內的小池中用竹簍清洗硬幣和紙鈔，祈求財運加倍！💰💰</p>
+                    <p class="text-xs highlight !text-xs">請記得帶上你所有的錢幣和新錢包去洗！💸</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. WALLET (記帳與匯率) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-wallet" class="page-content space-y-6 hidden">
+            <h2 class="text-3xl pixel-font text-info-color border-b-4 border-info-color pb-2">WALLET: 金幣紀錄 🪙</h2>
+
+            <!-- 匯率與計算機 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg text-accent-color"><i class="fas fa-coins"></i> 匯率換算 🔄</h3>
+                <div class="flex items-center space-x-2">
+                    <label for="exchange-rate" class="text-base">¥1 = $</label>
+                    <input type="number" id="exchange-rate" value="0.215" step="0.0001" class="w-20 px-1 py-0.5 bg-gray-900 border-success-color text-success-color text-sm">
+                    <button onclick="saveRate()" class="text-sm px-2 py-1 pixel-box btn-primary">儲存💾</button>
+                </div>
+
+                <div class="mt-4 border-t border-gray-600 pt-3">
+                    <input type="text" id="calculator-input" placeholder="輸入算式 (e.g., 500+200*3)" class="w-full text-lg font-mono">
+                    <div class="flex justify-between items-center mt-2">
+                        <button onclick="calculateAndDisplay()" class="w-1/3 p-2 bg-danger-color text-white text-xl pixel-box font-mono shadow-[4px_4px_0_0_#991b1b]">=</button>
+                        <div class="text-right flex-grow ml-4">
+                            <p class="text-base">總額 (JPY): <span id="jpy-result" class="text-lg text-accent-color">0</span></p>
+                            <p class="text-base">總額 (TWD): <span id="twd-result" class="text-lg text-accent-color">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 記帳表單 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg text-success-color"><i class="fas fa-file-invoice"></i> 新增消費紀錄 📝</h3>
+                <input type="text" id="expense-item" placeholder="品項 (例如: 燒肉晚餐)" class="w-full">
+                <input type="number" id="expense-amount" placeholder="日幣金額 (¥)" class="w-full">
+                
+                <input type="file" accept="image/*" id="photo-input" onchange="previewPhoto(event)">
+                
+                <div class="flex space-x-2">
+                    <button onclick="document.getElementById('photo-input').click()" class="flex-1 p-2 bg-gray-600 text-white pixel-box shadow-[4px_4px_0_0_#4b5563]"><i class="fas fa-camera"></i> 拍照/上傳 🖼️</button>
+                    <button onclick="addExpense()" class="flex-1 p-2 pixel-box btn-primary"><i class="fas fa-plus"></i> 紀錄 ✏️</button>
+                </div>
+                <img id="photo-preview" class="w-16 h-16 object-cover mt-2 hidden mx-auto border-2 border-dashed border-gray-500" alt="照片預覽">
+            </div>
+
+            <!-- 記帳列表與總計 -->
+            <div class="p-4 pixel-box pixel-box-dark">
+                <h3 class="pixel-font text-lg mb-3 text-accent-color"><i class="fas fa-history"></i> 消費歷史 🕰️</h3>
+                <div id="expense-list" class="space-y-3">
+                    <p class="text-base text-gray-500 text-center" id="empty-expense-msg">目前沒有紀錄喔！快去消費吧！🎉</p>
+                </div>
+                <div class="mt-4 pt-3 border-t-2 border-gray-600 flex justify-between pixel-font text-lg text-accent-color">
+                    <span>總支出:</span>
+                    <span id="total-jpy">¥0</span>
+                </div>
+            </div>
+            
+            <!-- 隱藏的 Canvas 用於圖片壓縮 -->
+            <canvas id="photo-canvas" class="hidden"></canvas>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. LISTS (清單) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-lists" class="page-content space-y-6 hidden">
+            <h2 class="text-3xl pixel-font text-info-color border-b-4 border-info-color pb-2">LISTS: 道具清單 🎒</h2>
+
+            <!-- 行前準備清單 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg mb-3 text-success-color"><i class="fas fa-list-check"></i> 行前準備 CheckList ✅</h3>
+                <div id="prep-list" class="space-y-2">
+                    <!-- Checklist items will be injected here -->
+                </div>
+            </div>
+
+            <!-- 個人備忘錄 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg text-success-color"><i class="fas fa-sticky-note"></i> 個人備忘錄 📌</h3>
+                <textarea id="memo-input" rows="5" placeholder="可輸入文字或網址，網址會自動轉換為按鈕！" class="w-full"></textarea>
+                <div class="flex justify-between space-x-2">
+                    <button onclick="saveMemo()" class="flex-1 p-2 pixel-box btn-primary"><i class="fas fa-save"></i> 儲存 💾</button>
+                    <button onclick="clearMemo()" class="flex-1 p-2 bg-danger-color text-white pixel-box shadow-[4px_4px_0_0_#991b1b]"><i class="fas fa-eraser"></i> 清除 🗑️</button>
+                </div>
+                
+                <h4 class="pixel-font text-sm mt-4 text-accent-color border-t-2 border-gray-600 pt-3">快捷連結區 🔗</h4>
+                <div id="memo-links" class="space-y-2">
+                    <p class="text-base text-gray-500 text-center" id="empty-link-msg">備忘錄中無可點擊連結。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 5. INFO (資訊) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-info" class="page-content space-y-6 hidden">
+            <h2 class="text-3xl pixel-font text-info-color border-b-4 border-info-color pb-2">INFO: 戰情中心 🚨</h2>
+
+            <!-- 緊急聯絡資訊 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg mb-3 text-danger-color"><i class="fas fa-exclamation-triangle"></i> 緊急聯絡 🆘</h3>
+                <div class="grid grid-cols-2 gap-3 text-base">
+                    <a href="tel:110" onclick="return openLink('tel:110')" class="p-3 bg-red-800/80 pixel-box text-center shadow-[3px_3px_0_0_#7f1d1d]">
+                        <p class="pixel-font text-lg">警察 👮</p>
+                        <span class="text-yellow-300 underline text-lg">110</span>
+                    </a>
+                    <a href="tel:119" onclick="return openLink('tel:119')" class="p-3 bg-red-800/80 pixel-box text-center shadow-[3px_3px_0_0_#7f1d1d]">
+                        <p class="pixel-font text-lg">救護/火警 🚒</p>
+                        <span class="text-yellow-300 underline text-lg">119</span>
+                    </a>
+                </div>
+                <div class="p-3 pixel-box text-base mt-3">
+                    <p class="pixel-font text-base mb-1 text-info-color">駐日代表處 (急難救助) 🇹🇼</p>
+                    <p>電話: +81-3-3280-7811</p>
+                    <a href="#" onclick="return openLink('https://www.roc-taiwan.org/jp/')" class="text-accent-color underline">官方網站</a>
+                </div>
+            </div>
+
+            <!-- 車站行李寄存區 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-4">
+                <h3 class="pixel-font text-lg mb-3 text-accent-color"><i class="fas fa-suitcase-rolling"></i> 車站行李寄存區 🎒</h3>
+                
+                <!-- 上野站 -->
+                <div class="border-b border-gray-600 pb-3">
+                    <p class="pixel-font text-base text-info-color mb-2">1. JR / 地鐵 上野站</p>
+                    <p class="text-sm text-gray-400 mb-1">地鐵置物櫃：小型 ¥400 / 中型 ¥500 / 大型 ¥700 (無特大型)</p>
+                    <p class="text-sm text-gray-400 mb-2">JR 中央檢票口外：大型 120 個 (06:00 - 24:00)，大型 ¥600</p>
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-sm text-gray-300">
+                        <p class="font-bold text-accent-color">地鐵位置概覽:</p>
+                        <p class="font-bold text-accent-color">數量 (小/中/大):</p>
+                        <p>A. 靠近 5b 號入口</p><p>29 / 5 / 3</p>
+                        <p>B. 靠近 3 號入口</p><p>8 / 17 / 23</p>
+                        <p>C. 靠近 1 號入口</p><p>4 / 3 / 3</p>
+                        <p>D. 檢票口洗手間附近</p><p>27 / 12 / 6</p>
+                        <p>E. 上野公園方向檢票口外</p><p>3 / 2 / 6</p>
+                    </div>
+                </div>
+
+                <!-- 東京站 -->
+                <div class="border-b border-gray-600 pb-3">
+                    <p class="pixel-font text-base text-info-color mb-2">2. JR / 地鐵 東京站</p>
+                    <p class="text-sm text-gray-400 mb-1">地鐵置物櫃：小型 ¥400 / 中型 ¥500 / 大型 ¥700 / 特大型 ¥900</p>
+                    <p class="text-sm text-gray-400 mb-2">JR 丸之內地下中央口內：過千個 (小/中 ¥500 / 大 ¥600)</p>
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-sm text-gray-300">
+                        <p class="font-bold text-accent-color">地鐵置物櫃位置:</p>
+                        <p class="font-bold text-accent-color">數量 (小/中/大/特大):</p>
+                        <p>A. 靠近北門票</p><p>23 / 9 / 6 / 3</p>
+                        <p>B. 在車站前面</p><p>23 / 11 / 2 / -</p>
+                    </div>
+                    <div class="mt-2 text-sm text-gray-300">
+                        <p class="font-bold text-info-color">💼 行李寄存中心 (丸之內北口):</p>
+                        <p>地址: 千代田區丸之內 1-9-1 (北口 Dome 內)</p>
+                        <p>費用: 1 件 ¥600 (限當天, L+W+H ≤ 250cm, ≤ 30kg)。</p>
+                        <p>營業時間: 07:30 - 20:30。</p>
+                    </div>
+                </div>
+
+                <!-- 秋葉原站 -->
+                <div>
+                    <p class="pixel-font text-base text-info-color mb-2">3. JR 秋葉原站</p>
+                    <p class="text-sm text-gray-400 mb-1">位置: 中央剪票口內 2 樓 (往 5, 6 號月台手扶梯附近)</p>
+                    <p class="text-sm text-gray-400 mb-2">費用: 中型 ¥500 / 大型 ¥600 / 特大 ¥800 (使用期限 3 天)</p>
+                </div>
+            </div>
+
+            <!-- 實用連結與禁忌 -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-3">
+                <h3 class="pixel-font text-lg mb-3 text-success-color"><i class="fas fa-link"></i> 實用連結 🌐</h3>
+                <div class="flex flex-col space-y-2">
+                    <a href="#" onclick="return openLink('https://www.jma.go.jp/jma/index.html')" class="p-2 pixel-box btn-primary text-center"><i class="fas fa-cloud-sun"></i> 日本氣象廳 (天氣) ☀️</a>
+                    <a href="#" onclick="return openLink('https://www.customs.go.jp/english/c-answer_e/sonota/9303_e.htm')" class="p-2 pixel-box btn-primary text-center"><i class="fas fa-times-circle"></i> 出入境違禁品清單 🚫</a>
+                    <a href="#" onclick="return openLink('https://www.tokyometro.jp/tcn/subwaymap/index.html')" class="p-2 pixel-box btn-primary text-center"><i class="fas fa-subway"></i> 東京地鐵圖 (中文) 🚇</a>
+                </div>
+
+                <div class="mt-4 pt-3 border-t-2 border-gray-600 text-base space-y-2">
+                    <p class="pixel-font text-base text-danger-color">重要旅遊禁忌 ⚠️</p>
+                    <ul class="list-disc list-inside ml-2 space-y-1 text-gray-300">
+                        <li>在電車或公共場合請勿大聲喧嘩。🤫</li>
+                        <li>請勿邊走邊吃，請在指定區域或休息區食用。🥡❌</li>
+                        <li>進入日式浴場（溫泉）前需徹底清潔身體。🧼</li>
+                        <li>在一般店家，不要給小費。🙅‍♀️</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6. FOOD (建議食物) 區塊 -->
+        <!-- ============================================== -->
+        <section id="page-food" class="page-content space-y-6 hidden">
+            <h2 class="text-3xl pixel-font text-accent-color border-b-4 border-accent-color pb-2">FOOD: 美食圖鑑 🍣🍜</h2>
+            <p class="text-gray-400 text-base">按照行程區域分類的精選美食推薦。</p>
+
+            <!-- 1. 銀座區美食 (Day 1) -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-4">
+                <h3 class="pixel-font text-xl text-info-color border-b border-info-color pb-1">Day 1: 銀座 (Ginza) 🛍️</h3>
+                <div class="space-y-3 text-base">
+                    <!-- 五代目 花山烏冬 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">五代目 花山烏冬 (烏龍麵)</p>
+                        <p class="text-sm text-gray-400">Chuo City, Ginza, 3 Chome−14−13</p>
+                        <a href="#" onclick="return openLink('https://maps.app.goo.gl/a9zckrjAfc6rGDZs9')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 塩麵包屋 pain･maison -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">塩麵包屋 pain･maison (麵包)</p>
+                        <p class="text-sm text-gray-400">Chuo City, Ginza, 2 Chome−14−5</p>
+                        <a href="#" onclick="return openLink('https://maps.app.goo.gl/gKcA2Xmw8yzwCc8p9')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 銀座八五 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">銀座八五 (拉麵/割烹)</p>
+                        <p class="text-sm text-gray-400">Chuo City, Ginza, 3 Chome−14−2</p>
+                        <a href="#" onclick="return openLink('https://maps.app.goo.gl/Kvn8azcdSVf1GWQ76')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 烤飛魚鹽味拉麵 高橋 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">烤飛魚鹽味拉麵 高橋</p>
+                        <p class="text-sm text-gray-400">Chuo City, Ginza, 5 Chome-10-10</p>
+                        <a href="#" onclick="return openLink('https://maps.app.goo.gl/jhUHAJdCHr1bxz5YA')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- Ushigoro Ginza -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">Ushigoro Ginza (燒肉)</p>
+                        <p class="text-sm text-gray-400">Chuo City, Ginza, 1 Chome−8−19</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Ushigoro+Ginza/@35.6743114,139.7686452,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 其他甜點/壽司備選 -->
+                    <p class="font-bold text-info-color mt-3">🍣 頂級/甜點備選 🍰</p>
+                    <ul class="list-disc list-inside ml-4 text-sm space-y-1 text-gray-300">
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/%E9%8A%80%E5%BA%A7%E6%9C%A8%E6%9D%91%E5%AE%B6+%E7%B8%BD%E6%9C%AC%E5%BA%97/@35.6716679,139.7652695,17z')">銀座木村家 總本店 (紅豆麵包)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/Quil+Fait+Bon%E9%8A%80%E5%BA%A7/@35.6740612,139.767203,17z')">Quil Fait Bon 銀座 (水果派)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/%E6%95%B8%E5%AF%84%E5%B1%8B%E6%A9%8B%E6%AC%A1%E9%83%8E/@35.6727404,139.7639378,17z')">數寄屋橋次郎 (壽司 - 頂級)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/%E9%8A%80%E5%BA%A7%E4%B9%85%E5%85%B5%E8%A1%9B/@35.6684684,139.7612701,17z')">銀座久兵衛 (壽司 - 頂級)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/PATISSERIE+TEN%26/@35.6714251,139.7597822,17z')">PATISSERIE TEN&</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. 上野/淺草區美食 (Day 2) -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-4">
+                <h3 class="pixel-font text-xl text-info-color border-b border-info-color pb-1">Day 2: 上野 / 淺草區 🎨</h3>
+                <div class="space-y-3 text-base">
+                    <!-- 鴨to蔥 (備案) -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">拉麵 鴨to蔥 (上野御徒町)</p>
+                        <p class="text-sm text-gray-400">Taito City, Ueno, 6 Chome−4−15</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Ramen+Kamo+to+Negi+Ueno+Okachimachi+Main+Store/@35.7084163,139.7751366,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 燒肉 鶯谷園 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">燒肉 鶯谷園 (燒肉)</p>
+                        <p class="text-sm text-gray-400">Taito City, Negishi, 1 Chome−5−15</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E7%87%92%E8%82%89+%E9%B6%AC%E8%B0%B7%E5%9C%92/@35.7223556,139.7793444,16z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 日式甜品 みはし 本店 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">日式甜品 みはし 本店 (甜點)</p>
+                        <p class="text-sm text-gray-400">Taito City, Ueno, 4 Chome−9−7</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E6%97%A5%E5%BC%8F%E7%94%9C%E5%93%81+%E3%81%BF%E3%81%AF%E3%81%97+%E6%9C%AC%E5%BA%97/@35.7103263,139.773975,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- EGG BABY CAFE -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">EGG BABY CAFE (咖啡廳/蛋包飯)</p>
+                        <p class="text-sm text-gray-400">Taito City, Ueno, 5 Chome−10−9</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/EGG+BABY+CAFE/@35.7051986,139.7742986,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 燒肉備選 -->
+                    <p class="font-bold text-info-color mt-3">🔥 其他上野燒肉備選</p>
+                    <ul class="list-disc list-inside ml-4 text-sm space-y-1 text-gray-300">
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/%E8%82%89%E5%B1%8B%E5%8F%B0%E6%89%80+%E4%B8%8A%E9%87%8E/@35.711336,139.775575,17z')">肉屋台所 上野 (放題)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/All-you-can-eat+thick-sliced+beef+tongue+Yakiniku+Isshin+Tansuke+Uenohonten/@35.7090697,139.7738668,17z')">Yakiniku Isshin Tansuke Uenohonten (厚切牛舌)</a></li>
+                        <li><a href="#" onclick="return openLink('https://www.google.com/maps/place/%E7%87%92%E8%82%89%E3%83%9B%E3%83%AB%E3%83%A2%E3%83%B3+%E5%8D%83%E9%87%8C%E9%A6%AC(SENRIBA)/@35.7211214,139.7804768,17z')">焼肉ホルモン 千里馬(SENRIBA)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. 吉祥寺區美食 (Day 3) -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-4">
+                <h3 class="pixel-font text-xl text-info-color border-b border-info-color pb-1">Day 3: 吉祥寺 (Kichijoji) 🌳</h3>
+                <div class="space-y-3 text-base">
+                    <!-- センタービーフアトレ吉祥寺店 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">センタービーフ (牛排午餐)</p>
+                        <p class="text-sm text-gray-400">Musashino, Kichijoji Minamicho, 2 Chome−1−10</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%BC%E3%83%95%E3%82%A2%E3%83%88%E3%83%AC%E5%90%89%E7%A5%A5%E5%AF%BA%E5%BA%97/@35.7033308,139.5818142,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 沾麵 えん寺 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">沾麵 えん寺</p>
+                        <p class="text-sm text-gray-400">Musashino, Kichijoji Minamicho, 1 Chome−1−1</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E6%B2%BE%E9%BA%B5+%E3%81%88%E3%82%93%E5%AF%BA/@35.702878,139.5795485,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- Wood Berries Marushe -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">Wood Berries Marushe (甜點)</p>
+                        <p class="text-sm text-gray-400">Musashino, Kichijoji Honcho 1-20-14</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Wood+Berry%27s/@35.702366,139.5793298,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- Joumon -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">Joumon (居酒屋/串燒)</p>
+                        <p class="text-sm text-gray-400">Musashino, Kichijoji Minamicho, 1 Chome−18−1</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Joumon/@35.7012391,139.579469,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. 皇居/東京車站周邊美食 (Day 5) -->
+            <div class="p-4 pixel-box pixel-box-dark space-y-4">
+                <h3 class="pixel-font text-xl text-info-color border-b border-info-color pb-1">Day 5: 皇居/東京車站區 💰</h3>
+                <div class="space-y-3 text-base">
+                    <!-- 迴轉壽司 根室花丸 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">迴轉壽司 根室花丸 KITTE 丸之内店</p>
+                        <p class="text-sm text-gray-400">Chiyoda City, Marunouchi, 2 Chome 7番2号</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E8%BF%B4%E8%BD%89%E5%A3%BD%E5%8F%B8+%E6%A0%B9%E5%AE%A4%E8%8A%B1%E4%B8%B8+KITTE%E4%B8%B8%E4%B9%8B%E5%85%A7%E5%BA%97/@35.6795124,139.7649455,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- 拉麵 大戰爭 神田店 -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">拉麵 大戰爭 神田店 (拉麵)</p>
+                        <p class="text-sm text-gray-400">Chiyoda City, Kajicho, 1 Chome-3-1</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/%E6%8B%89%E9%BA%B5+%E5%A4%A7%E6%88%B0%E7%88%AD+%E7%A5%9E%E7%94%B0%E5%BA%97/@35.6897587,139.7706116,16z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- Sukiyaki Juniten -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">Sukiyaki Juniten (壽喜燒)</p>
+                        <p class="text-sm text-gray-400">Chiyoda City, Marunouchi, 2 Chome−6−1</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Sukiyaki+Juniten/@35.678708,139.7627406,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- SETOUCHI Lemon Restaurant Kanda -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">SETOUCHI Lemon Restaurant Kanda</p>
+                        <p class="text-sm text-gray-400">Chuo City, Nihonbashihongokucho, 4 Chome−4−13</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/SETOUCHI+Lemon+Restaurant+Kanda/@35.6887372,139.7709387,17z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                    <!-- Kagawa Ippuku Kanda -->
+                    <div class="border-b border-gray-700 pb-2">
+                        <p class="font-bold text-success-color">Kagawa Ippuku Kanda (烏龍麵)</p>
+                        <p class="text-sm text-gray-400">Chiyoda City, Uchikanda, 1 Chome−18−11</p>
+                        <a href="#" onclick="return openLink('https://www.google.com/maps/place/Kagawa+Ippuku+Kanda/@35.6919051,139.7671648,16z')" class="text-sm text-accent-color underline"><i class="fas fa-map-marker-alt"></i> 地圖</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部導航欄 - 固定在底部，易於手機操作 -->
+    <footer id="nav-bar" class="fixed bottom-0 left-0 w-full shadow-lg">
+        <nav class="flex justify-around items-center h-16 max-w-xl mx-auto">
+            <!-- Navigation Buttons -->
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-accent-color active-nav-button" data-target="plan">
+                <i class="fas fa-route text-xl"></i>
+                <span class="mt-1">PLAN</span>
+            </button>
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-gray-500" data-target="guide">
+                <i class="fas fa-book-open text-xl"></i>
+                <span class="mt-1">GUIDE</span>
+            </button>
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-gray-500" data-target="wallet">
+                <i class="fas fa-wallet text-xl"></i>
+                <span class="mt-1">WALLET</span>
+            </button>
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-gray-500" data-target="lists">
+                <i class="fas fa-clipboard-list text-xl"></i>
+                <span class="mt-1">LISTS</span>
+            </button>
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-gray-500" data-target="info">
+                <i class="fas fa-info-circle text-xl"></i>
+                <span class="mt-1">INFO</span>
+            </button>
+            <button class="nav-button flex flex-col items-center text-sm pixel-font pt-1 text-gray-500" data-target="food">
+                <i class="fas fa-utensils text-xl"></i>
+                <span class="mt-1">FOOD</span>
+            </button>
+        </nav>
+    </footer>
+
+    <!-- JavaScript 邏輯：所有功能與 LocalStorage 存取 -->
+    <script>
+        // ====================================
+        // PWA Manifest 初始化邏輯 (已啟用)
+        // ====================================
+        function initializePWA() {
+            // 1. 動態建立 Manifest
+            const manifest = {
+                name: '讀享假員旅真自由行',
+                short_name: '讀享東京',
+                description: '東京行程與記帳工具 - 8位元版',
+                start_url: '.', 
+                display: 'standalone',
+                background_color: '#00008b',
+                theme_color: '#facc15',
+                icons: [
+                    { src: 'https://placehold.co/192x192/facc15/00008b?text=DX', sizes: '192x192', type: 'image/png' },
+                    { src: 'https://placehold.co/512x512/facc15/00008b?text=DX', sizes: '512x512', type: 'image/png' }
+                ]
+            };
+            
+            // 建立 Blob URL 並連結到 <link rel="manifest">
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestUrl;
+            document.head.appendChild(link);
+            
+            // 由於單檔案模式下 Service Worker 註冊困難且容易出錯，我們依靠 Manifest 實現 Add to Home Screen
+        }
+
+        // ====================================
+        // Link 開啟輔助函數 (Fix for target="_blank" issues)
+        // ====================================
+        function openLink(url) {
+            window.open(url, '_blank');
+            return false; // 阻止瀏覽器執行預設的 href 導航
+        }
+
+        // ====================================
+        // 全域變數、LocalStorage Keys 與預設資料
+        // ====================================
+        let currentRate = 0.215;
+        let expenses = [];
+        const CHECKLIST_KEY = 'tripChecklist_8bit';
+        const MEMO_KEY = 'tripMemo_8bit';
+        const EXPENSES_KEY = 'tripExpenses_8bit';
+        const RATE_KEY = 'exchangeRate_8bit';
+
+        const defaultChecklist = [
+            { item: "護照", checked: false },
+            { item: "網卡/eSIM設定", checked: false },
+            { item: "吉卜力的票", checked: false },
+            { item: "日幣 (現金)", checked: false },
+            { item: "通行卡 (Suica/Pasmo)", checked: false },
+            { item: "壓縮袋", checked: false },
+            { item: "牙膏牙刷", checked: false },
+            { item: "化妝品", checked: false },
+            { item: "保養品", checked: false },
+            { item: "吉卜力的毛帽", checked: false },
+            { item: "星星獅薩", checked: false },
+            { item: "善獅薩", checked: false },
+            { item: "彈簧狗", checked: false },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializePWA();
+            loadInitialData();
+            setupNavigation();
+            // 預設顯示 PLAN 頁面
+            document.querySelector('#page-plan').classList.remove('hidden');
+            // 預設顯示 teamlab 導覽內容
+            showGuide('teamlab'); 
+        });
+        
+        function loadInitialData() {
+            loadRate();
+            loadChecklist();
+            loadMemo(); 
+            loadExpenses();
+            // 確保在載入 memo 後立即解析連結
+            parseMemoForLinks();
+        }
+
+        // 簡訊通知替代品 (由於不能用 alert()/confirm())
+        function alertMessage(message, type = 'info') {
+            const messageBox = document.createElement('div');
+            messageBox.textContent = message;
+            messageBox.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 p-3 text-sm z-50 pixel-box shadow-none transition-all duration-300 pixel-font';
+            
+            if (type === 'success') {
+                messageBox.classList.add('bg-success-color', 'text-black', 'border-black');
+            } else if (type === 'error') {
+                messageBox.classList.add('bg-danger-color', 'text-white', 'border-white');
+            } else {
+                messageBox.classList.add('bg-info-color', 'text-black', 'border-black');
+            }
+
+            document.body.appendChild(messageBox);
+            setTimeout(() => {
+                messageBox.remove();
+            }, 3000);
+        }
+
+        // ====================================
+        // 導航功能 (Navigation)
+        // ====================================
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const pages = document.querySelectorAll('.page-content');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetPage = button.dataset.target;
+                    const targetId = `page-${targetPage}`;
+                    
+                    pages.forEach(page => page.classList.add('hidden'));
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.classList.remove('hidden');
+                    }
+
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('active-nav-button', 'text-accent-color');
+                        btn.classList.add('text-gray-500');
+                    });
+
+                    button.classList.add('active-nav-button', 'text-accent-color');
+                    button.classList.remove('text-gray-500');
+
+                    // 頁面特定動作
+                    if (targetPage === 'wallet') {
+                        updateTotalExpense();
+                    }
+                    if (targetPage === 'lists') {
+                        parseMemoForLinks();
+                    }
+                    if (targetPage === 'food') {
+                        // Food 頁面沒有特殊初始化需求
+                    }
+                });
+            });
+        }
+
+        // ====================================
+        // GUIDE (深度導覽) 邏輯
+        // ====================================
+        function showGuide(id) {
+            document.querySelectorAll('.guide-article').forEach(article => {
+                article.classList.add('hidden');
+            });
+            const articleElement = document.getElementById(`guide-${id}`);
+            if (articleElement) {
+                articleElement.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.guide-tab').forEach(tab => {
+                tab.classList.remove('!bg-accent-color', '!text-black', 'shadow-[3px_3px_0_0_#b45309]');
+                tab.classList.add('pixel-box-dark');
+            });
+            const activeTab = document.querySelector(`.guide-tab[onclick*='${id}']`);
+            if (activeTab) {
+                activeTab.classList.add('!bg-accent-color', '!text-black', 'shadow-[3px_3px_0_0_#b45309]');
+                activeTab.classList.remove('pixel-box-dark');
+            }
+        }
+
+        // ====================================
+        // WALLET (記帳與匯率) 邏輯
+        // ====================================
+
+        // 匯率操作
+        function loadRate() {
+            const storedRate = localStorage.getItem(RATE_KEY);
+            if (storedRate) {
+                currentRate = parseFloat(storedRate);
+                const rateInput = document.getElementById('exchange-rate');
+                if (rateInput) rateInput.value = currentRate;
+            }
+        }
+
+        function saveRate() {
+            const rateInput = document.getElementById('exchange-rate');
+            if (!rateInput) return;
+
+            const newRate = parseFloat(rateInput.value);
+            if (newRate > 0) {
+                currentRate = newRate;
+                localStorage.setItem(RATE_KEY, newRate);
+                alertMessage('匯率更新成功！', 'success');
+                loadExpenses(); // 重新計算所有 TWD 總額
+            } else {
+                alertMessage('請輸入有效的匯率！', 'error');
+            }
+        }
+
+        // 計算機功能
+        function calculateAndDisplay() {
+            const inputElement = document.getElementById('calculator-input');
+            const jpyResultElement = document.getElementById('jpy-result');
+            const twdResultElement = document.getElementById('twd-result');
+
+            if (!inputElement || !jpyResultElement || !twdResultElement) return;
+
+            const input = inputElement.value;
+            let result;
+            try {
+                // 安全地執行數學運算 (只允許數字和基本運算符)
+                const safeInput = input.replace(/[^-()\d/*+.]/g, ''); 
+                result = new Function('return ' + safeInput)();
+
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error('無效的算式');
+                }
+                
+                result = Math.round(result * 100) / 100;
+
+                const twdResult = Math.round(result * currentRate);
+                
+                jpyResultElement.textContent = result.toLocaleString('en-US');
+                twdResultElement.textContent = twdResult.toLocaleString('en-US');
+                
+                inputElement.value = '';
+
+            } catch (e) {
+                jpyResultElement.textContent = 'Error';
+                twdResultElement.textContent = 'Error';
+                alertMessage('計算錯誤：請檢查算式', 'error');
+            }
+        }
+        
+        // 圖片處理邏輯
+        let base64Photo = null; // 用於暫存 Base64 縮圖資料
+
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('photo-preview');
+            
+            if (!preview) return;
+
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    alertMessage('請選擇圖片檔案。', 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    compressAndEncodeImage(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.classList.add('hidden');
+                base64Photo = null;
+            }
+        }
+
+        function compressAndEncodeImage(imageURL) {
+            const canvas = document.getElementById('photo-canvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = function() {
+                const MAX_SIZE = 100; // 壓縮至最大邊長 100px
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    }
+                } else {
+                    if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                
+                ctx.drawImage(img, 0, 0, width, height);
+                // 壓縮為 Base64 (JPEG, 品質 0.7)
+                base64Photo = canvas.toDataURL('image/jpeg', 0.7);
+                alertMessage('照片已壓縮完成！', 'info');
+            };
+            img.src = imageURL;
+        }
+
+
+        // 記帳操作
+        function loadExpenses() {
+            const storedExpenses = localStorage.getItem(EXPENSES_KEY);
+            if (storedExpenses) {
+                // 重新計算 TWD，以防匯率已更改
+                expenses = JSON.parse(storedExpenses).map(exp => ({
+                    ...exp,
+                    twd: Math.round(exp.jpy * currentRate)
+                }));
+            }
+            renderExpenses();
+            updateTotalExpense();
+        }
+
+        function saveExpenses() {
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+        }
+
+        function addExpense() {
+            const itemInput = document.getElementById('expense-item');
+            const amountInput = document.getElementById('expense-amount');
+            
+            if (!itemInput || !amountInput) return;
+
+            const item = itemInput.value.trim();
+            const amountJPY = parseFloat(amountInput.value);
+
+            if (!item || isNaN(amountJPY) || amountJPY <= 0) {
+                alertMessage('請輸入有效的品項和日幣金額！', 'error');
+                return;
+            }
+
+            const newExpense = {
+                id: Date.now(),
+                item: item,
+                jpy: amountJPY,
+                twd: Math.round(amountJPY * currentRate),
+                photo: base64Photo, 
+                date: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+            };
+
+            expenses.unshift(newExpense); 
+            saveExpenses();
+            renderExpenses();
+            updateTotalExpense();
+
+            // 重設表單狀態
+            itemInput.value = '';
+            amountInput.value = '';
+            base64Photo = null;
+            const preview = document.getElementById('photo-preview');
+            const photoInput = document.getElementById('photo-input');
+            if (preview) preview.classList.add('hidden');
+            if (photoInput) photoInput.value = '';
+            
+            alertMessage('金幣已存入紀錄！', 'success');
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(exp => exp.id !== id);
+            saveExpenses();
+            renderExpenses();
+            updateTotalExpense();
+            alertMessage('紀錄已刪除。', 'info');
+        }
+
+        function renderExpenses() {
+            const listContainer = document.getElementById('expense-list');
+            const emptyMsg = document.getElementById('empty-expense-msg');
+
+            if (!listContainer || !emptyMsg) return;
+
+            listContainer.innerHTML = '';
+            
+            if (expenses.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            expenses.forEach(exp => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-start justify-between p-2 pixel-box pixel-box-dark !bg-gray-700 shadow-[3px_3px_0_0_#4b5563]';
+                
+                // 確保數值格式化
+                const jpyText = exp.jpy.toLocaleString('en-US');
+                const twdText = exp.twd.toLocaleString('en-US');
+
+                itemDiv.innerHTML = `
+                    <div class="flex items-start space-x-3 flex-grow">
+                        ${exp.photo ? `<img src="${exp.photo}" class="photo-thumbnail rounded-none" alt="消費照片">` : ''}
+                        <div class="flex-grow">
+                            <p class="font-bold text-sm text-info-color">${exp.item} <span class="text-xs text-gray-400">(${exp.date})</span></p>
+                            <p class="text-base text-accent-color pixel-font">¥ ${jpyText} </p>
+                            <p class="text-xs text-gray-400">≈ $${twdText} TWD</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteExpense(${exp.id})" class="text-danger-color hover:text-red-300 p-1 rounded-none ml-2">
+                        <i class="fas fa-trash-alt text-lg"></i>
+                    </button>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+        }
+
+        function updateTotalExpense() {
+            const totalElement = document.getElementById('total-jpy');
+            if (!totalElement) return;
+
+            const totalJPY = expenses.reduce((sum, exp) => sum + exp.jpy, 0);
+            totalElement.textContent = `¥ ${totalJPY.toLocaleString('en-US')}`;
+        }
+
+        // ====================================
+        // LISTS (清單) 邏輯
+        // ====================================
+
+        // 備忘錄操作
+        function loadMemo() {
+            const storedMemo = localStorage.getItem(MEMO_KEY);
+            const memoInput = document.getElementById('memo-input');
+            if (storedMemo && memoInput) {
+                memoInput.value = storedMemo;
+            }
+        }
+
+        function saveMemo() {
+            const memoInput = document.getElementById('memo-input');
+            if (!memoInput) return;
+
+            const memoText = memoInput.value;
+            localStorage.setItem(MEMO_KEY, memoText);
+            parseMemoForLinks();
+            alertMessage('備忘錄已儲存！', 'success');
+        }
+        
+        function clearMemo() {
+            const memoInput = document.getElementById('memo-input');
+            if (memoInput) memoInput.value = '';
+            localStorage.removeItem(MEMO_KEY);
+            parseMemoForLinks();
+            alertMessage('備忘錄已清空。', 'info');
+        }
+        
+        // 解析備忘錄中的 URL 並轉換為按鈕
+        function parseMemoForLinks() {
+            const memoInput = document.getElementById('memo-input');
+            const linkContainer = document.getElementById('memo-links');
+            const emptyMsg = document.getElementById('empty-link-msg');
+            
+            if (!memoInput || !linkContainer || !emptyMsg) return;
+
+            linkContainer.innerHTML = '';
+            const memoText = memoInput.value;
+            
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const links = memoText.match(urlRegex);
+            
+            if (links && links.length > 0) {
+                emptyMsg.classList.add('hidden'); 
+                
+                // 使用 Set 確保連結不重複
+                const uniqueLinks = [...new Set(links)]; 
+
+                uniqueLinks.forEach(url => {
+                    const cleanUrl = url.replace(/[,.]$/, ''); 
+                    let hostName = '連結';
+                    try {
+                        hostName = new URL(cleanUrl).hostname.replace('www.', '');
+                        if (hostName.length > 20) {
+                            hostName = hostName.substring(0, 17) + '...';
+                        }
+                    } catch (e) {
+                        hostName = '無效連結';
+                    }
+                    
+                    const linkButton = document.createElement('a');
+                    linkButton.href = "#"; // 設置為 # 配合 JS 處理
+                    linkButton.onclick = function() { return openLink(cleanUrl); }; // 使用修正後的 openLink 函數
+                    linkButton.className = 'w-full p-2 bg-info-color text-black pixel-box text-center block text-sm shadow-[3px_3px_0_0_#0d3763]';
+                    linkButton.innerHTML = `<i class="fas fa-external-link-alt"></i> ${hostName}`;
+                    linkContainer.appendChild(linkButton);
+                });
+            } else {
+                emptyMsg.classList.remove('hidden'); 
+            }
+        }
+
+        // 清單操作
+        function loadChecklist() {
+            let list = defaultChecklist;
+            const storedList = localStorage.getItem(CHECKLIST_KEY);
+            if (storedList) {
+                try {
+                    const storedItems = JSON.parse(storedList);
+                    // 檢查預設清單中是否有新增項目，如果有則加入
+                    const storedMap = new Map(storedItems.map(item => [item.item, item]));
+                    list = defaultChecklist.map(defaultItem => {
+                        if (storedMap.has(defaultItem.item)) {
+                            return storedMap.get(defaultItem.item);
+                        }
+                        return defaultItem;
+                    });
+                } catch (e) {
+                    console.error("Failed to parse checklist from LocalStorage. Using default.", e);
+                }
+            }
+            saveChecklist(list); // 確保最新的結構被儲存
+            renderChecklist(list);
+        }
+
+        function saveChecklist(list) {
+            localStorage.setItem(CHECKLIST_KEY, JSON.stringify(list));
+        }
+
+        function toggleChecklistItem(itemName) {
+            let list = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || JSON.stringify(defaultChecklist));
+            
+            const index = list.findIndex(i => i.item === itemName);
+            if (index !== -1) {
+                list[index].checked = !list[index].checked;
+            }
+            
+            saveChecklist(list);
+            renderChecklist(list);
+        }
+
+        function renderChecklist(list) {
+            const listContainer = document.getElementById('prep-list');
+            if (!listContainer) return;
+
+            listContainer.innerHTML = '';
+
+            list.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center p-3 pixel-box pixel-box-dark !bg-gray-800 shadow-[3px_3px_0_0_#4b5563]';
+                
+                const safeItem = item.item.replace(/'/g, "\\'"); 
+                const isChecked = item.checked ? 'checked' : '';
+                const textClass = item.checked ? 'line-through text-gray-500' : 'text-primary-text';
+
+                itemDiv.innerHTML = `
+                    <input type="checkbox" id="check-${item.item}" ${isChecked} 
+                           onclick="toggleChecklistItem('${safeItem}')" 
+                           class="h-5 w-5 bg-gray-900 border-2 border-success-color text-success-color focus:ring-0 cursor-pointer">
+                    <label for="check-${item.item}" class="ml-3 text-base flex-grow cursor-pointer ${textClass}">
+                        ${item.item}
+                    </label>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+        }
+        
+    </script>
+</body>
+</html>
